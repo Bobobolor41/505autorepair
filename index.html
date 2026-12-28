@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Авто засварын төв </title>
+  <style>
+:root {
+  --bg1: #080808;
+  --bg2: #1b1b1b;
+  --panel: #171717;
+  --line: #FF8C00;
+  --white: #FFFFFF;
+  --yellow: #FF9500;
+  --orange: #FF8C00;
+  --purple: #FF8C00;
+  --purple2: #FF6A00;
+  --pink: #FFB347;
+  --cyan: #FFB347;
+  --red: #FF4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,140,0,.10), transparent 25%),
+    radial-gradient(circle at 80% 15%, rgba(255,165,0,.08), transparent 25%),
+    linear-gradient(135deg, #080808, #242424 55%, #080808);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .12;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+
+.stars, .stars::after, .stars::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  opacity: .18;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.8) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(255,140,0,.8) 1px, transparent 1.5px);
+  background-size: 210px 210px, 260px 260px;
+  background-position: 0 0, 60px 120px;
+  animation: twinkle 8s linear infinite;
+}
+
+.stars::before {
+  animation-duration: 12s;
+  opacity: .12;
+}
+
+.stars::after {
+  animation-duration: 16s;
+  opacity: .10;
+}
+
+@keyframes twinkle {
+  from { transform: translateY(0); }
+  to { transform: translateY(18px); }
+}
+
+.floating-shape {
+  position: fixed;
+  border-radius: 18px;
+  filter: blur(1px);
+  opacity: .18;
+  pointer-events: none;
+  animation: floaty 8s ease-in-out infinite;
+  z-index: -2;
+}
+
+.shape1 {
+  width: 120px;
+  height: 120px;
+  left: -30px;
+  top: 120px;
+  background: linear-gradient(45deg, #FF8C00, transparent);
+}
+
+.shape2 {
+  width: 90px;
+  height: 90px;
+  right: 40px;
+  top: 200px;
+  background: linear-gradient(45deg, #FFB347, transparent);
+  animation-delay: 1.8s;
+}
+
+.shape3 {
+  width: 140px;
+  height: 140px;
+  right: -30px;
+  bottom: 90px;
+  background: linear-gradient(45deg, #FF6A00, transparent);
+  animation-delay: 3s;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-22px) rotate(8deg); }
+}
+
+.bg-slideshow {
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  overflow: hidden;
+}
+
+.bg-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: bgFade 28s infinite;
+  filter: saturate(.7) brightness(.22) blur(1px);
+  transform: scale(1.08);
+}
+
+.bg-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(8,8,8,.86),
+    rgba(30,18,5,.84) 42%,
+    rgba(4,4,4,.9)
+  );
+}
+
+.bg-slide:nth-child(1) { animation-delay: 0s; }
+.bg-slide:nth-child(2) { animation-delay: 7s; }
+.bg-slide:nth-child(3) { animation-delay: 14s; }
+.bg-slide:nth-child(4) { animation-delay: 21s; }
+
+@keyframes bgFade {
+  0%,20% { opacity: 0; }
+  5%,17% { opacity: 1; }
+  25%,100% { opacity: 0; }
+}
+
+.container {
+  width: min(1180px, 92%);
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+section {
+  padding: 28px 0;
+}
+
+.panel {
+  background: #171717;
+  border: 1px solid rgba(255,140,0,.35);
+  border-radius: 28px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.02),
+    0 20px 60px rgba(0,0,0,.4),
+    0 0 25px rgba(255,140,0,.08);
+  backdrop-filter: blur(10px);
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 30px 0 40px;
+}
+
+.hero-wrap {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: 28px;
+  width: 100%;
+  align-items: center;
+}
+
+.hero-card {
+  padding: 34px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255,140,0,.12);
+  color: #FF9500;
+  border: 1px solid rgba(255,140,0,.35);
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+
+.title {
+  font-size: clamp(42px,8vw,86px);
+  line-height: .95;
+  margin: 18px 0 14px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #FF9500;
+  text-shadow: 0 0 18px rgba(255,140,0,.35);
+  animation: neonPulse 2.4s infinite alternate;
+}
+
+@keyframes neonPulse {
+  from { filter: drop-shadow(0 0 0 transparent); }
+  to { filter: drop-shadow(0 0 12px rgba(255,140,0,.3)); }
+}
+
+.subtitle {
+  font-size: 22px;
+  color: #FFFFFF;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #D0D0D0;
+  line-height: 1.75;
+  font-size: 17px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.btn {
+  border: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.btn-primary {
+  color: #111111;
+  background: linear-gradient(135deg,#FFB347,#FF7900);
+  box-shadow: 0 0 24px rgba(255,140,0,.2);
+}
+
+.btn-secondary {
+  color: #111111;
+  background: linear-gradient(135deg,#FF9500,#FF6A00);
+  box-shadow: 0 0 24px rgba(255,140,0,.2);
+}
+
+.btn-ghost {
+  color: #FFFFFF;
+  background: #222222;
+  border: 1px solid #FF8C00;
+}
+
+.hero-preview {
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  min-height: 460px;
+}
+
+.screen {
+  border-radius: 22px;
+  padding: 22px;
+  background: linear-gradient(180deg,#101010,#1D1D1D);
+  border: 1px solid rgba(255,140,0,.2);
+  min-height: 412px;
+  box-shadow: inset 0 0 30px rgba(255,140,0,.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 90px;
+  background: linear-gradient(to bottom,transparent,rgba(255,140,0,.08),transparent);
+  animation: scan 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  from { top: -100px; }
+  to { top: 100%; }
+}
+
+.mini-scoreboard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,140,0,.2);
+  margin-bottom: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.pixel-box {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,140,0,.2);
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 12px;
+}
+
+.chip {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  margin: 4px 6px 0 0;
+  background: rgba(255,140,0,.12);
+  border: 1px solid rgba(255,140,0,.3);
+  color: #FFFFFF;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: .2;
+  pointer-events: none;
+}
+
+.orb1 {
+  width: 130px;
+  height: 130px;
+  right: -20px;
+  top: -10px;
+  background: #FF8C00;
+}
+
+.orb2 {
+  width: 100px;
+  height: 100px;
+  left: -20px;
+  bottom: 20px;
+  background: #FFB347;
+}
+
+.section-title {
+  font-size: 34px;
+  margin: 0 0 18px;
+  color: #FF9500;
+  text-shadow: 0 0 12px rgba(255,140,0,.15);
+}
+
+.section-sub {
+  color: #D0D0D0;
+  line-height: 1.8;
+  margin: 0 0 18px;
+}
+
+.grid-3,.grid-4,.schematic-wrap,.process-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.grid-4 { grid-template-columns: repeat(4,1fr); }
+.grid-3 { grid-template-columns: repeat(3,1fr); }
+.process-grid { grid-template-columns: repeat(3,1fr); }
+
+.card {
+  padding: 22px;
+}
+
+.card h3 {
+  margin: 0 0 12px;
+  color: #FF9500;
+  font-size: 22px;
+}
+
+.card p,.card li {
+  color: #E0E0E0;
+  line-height: 1.7;
+}
+
+.card ul {
+  padding-left: 18px;
+  margin: 10px 0 0;
+}
+
+.team-card {
+  padding: 18px;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  transition: .3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+}
+
+.avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 24px;
+  margin: 6px auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 900;
+  color: #FFFFFF;
+  background: linear-gradient(135deg,#FFB347,#FF6A00);
+  box-shadow: 0 0 22px rgba(255,140,0,.2);
+  border: 3px solid rgba(255,255,255,.18);
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-photo {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 1px solid rgba(255,140,0,.3);
+  display: none;
+}
+
+.photo-slot {
+  margin-top: 12px;
+  border: 1.5px dashed rgba(255,140,0,.4);
+  border-radius: 16px;
+  padding: 12px;
+  color: #D0D0D0;
+  font-size: 13px;
+  background: rgba(255,255,255,.03);
+}
+
+.upload-btn {
+  display: inline-flex;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #252525;
+  border: 1px solid #FF8C00;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.upload-input {
+  display: none;
+}
+
+.schematic-wrap {
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+
+.image-placeholder {
+  min-height: 300px;
+  border-radius: 24px;
+  border: 1.5px dashed rgba(255,140,0,.4);
+  background: linear-gradient(135deg,rgba(255,140,0,.10),rgba(255,255,255,.02));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  color: #FFFFFF;
+  line-height: 1.8;
+  position: relative;
+  overflow: hidden;
+}
+
+.image-placeholder::before {
+  content: "505 AUTO SERVICE";
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #FF9500;
+}
+
+.schematic-real {
+  width: 100%;
+  min-height: 320px;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid rgba(255,140,0,.2);
+}
+
+.process-card {
+  padding: 16px;
+  overflow: hidden;
+  transition: .3s ease;
+}
+
+.process-card:hover {
+  transform: translateY(-6px);
+}
+
+.process-img {
+  width: 100%;
+  height: 200px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,140,0,.3);
+  margin-bottom: 14px;
+  background: linear-gradient(135deg,rgba(255,140,0,.14),rgba(255,255,255,.03));
+}
+
+.process-card h3 {
+  margin: 0 0 10px;
+  color: #FF9500;
+  font-size: 21px;
+}
+
+.process-card p {
+  margin: 0;
+  color: #E0E0E0;
+  line-height: 1.75;
+}
+
+.quiz-panel {
+  padding: 24px;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.hud-box {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,140,0,.2);
+  text-align: center;
+}
+
+.hud-label {
+  font-size: 13px;
+  color: #D0D0D0;
+  margin-bottom: 6px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.hud-value {
+  font-size: 28px;
+  font-weight: 900;
+  color: #FF9500;
+}
+
+.timer-low {
+  color: var(--red);
+}
+
+.progress-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255,140,0,.2);
+}
+
+.progress-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg,#FFB347,#FF8C00,#FF6A00);
+  transition: width 1s linear;
+}
+
+.question-box {
+  padding: 24px;
+  border-radius: 24px;
+  background: linear-gradient(180deg,#181818,#292929);
+  border: 1px solid rgba(255,140,0,.25);
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: clamp(22px,4vw,34px);
+  font-weight: 900;
+  margin-bottom: 18px;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 16px;
+}
+
+.answer-btn {
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,140,0,.3);
+  background: #252525;
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s ease;
+  min-height: 72px;
+}
+
+.answer-btn:hover {
+  transform: translateY(-3px);
+  background: #3A2A18;
+}
+
+.answer-btn.correct {
+  background: rgba(67,233,123,.2);
+  border-color: #43E97B;
+}
+
+.answer-btn.wrong {
+  background: rgba(255,91,110,.2);
+  border-color: #FF5B6E;
+}
+
+.status-bar {
+  min-height: 34px;
+  text-align: center;
+  font-weight: 800;
+  margin: 18px 0 0;
+  color: #FFFFFF;
+}
+
+.winner-screen {
+  display: none;
+  text-align: center;
+  padding: 34px 20px 10px;
+  animation: popIn .45s ease;
+}
+
+.winner-screen.show {
+  display: block;
+}
+
+@keyframes popIn {
+  from { transform: scale(.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.winner-title {
+  font-size: 44px;
+  margin: 0 0 12px;
+  color: #FF9500;
+}
+
+.winner-score {
+  font-size: 24px;
+  margin-bottom: 16px;
+  color: #FFFFFF;
+}
+
+.trophy {
+  font-size: 70px;
+  animation: bounce 1.6s infinite;
+  display: inline-block;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 60;
+  display: none;
+}
+
+.confetti.show {
+  display: block;
+}
+
+.confetti span {
+  position: absolute;
+  top: -20px;
+  width: 12px;
+  height: 18px;
+  border-radius: 3px;
+  animation: fall linear forwards;
+  opacity: .95;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(760deg);
+    opacity: 1;
+  }
+}
+
+footer {
+  padding: 34px 0 56px;
+  text-align: center;
+  color: #D0D0D0;
+}
+
+.footer-note {
+  margin-top: 10px;
+  font-size: 14px;
+  opacity: .9;
+}
+
+@media (max-width:980px) {
+  .hero-wrap,.grid-4,.grid-3,.schematic-wrap,.process-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width:760px) {
+  .hero {
+    min-height: auto;
+    padding-top: 24px;
+  }
+
+  .hero-wrap,.grid-4,.grid-3,.schematic-wrap,.answers,.process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hud {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 54px;
+  }
+
+  .hero-card,.hero-preview,.card,.quiz-panel {
+    padding: 20px;
+  }
+
+  .winner-title {
+    font-size: 34px;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="bg-slideshow">
+    <div class="bg-slide" style="background-image:linear-gradient(135deg,#3b1368,#090014)"></div>
+    <div class="bg-slide" style="background-image:linear-gradient(135deg,#12204d,#090014)"></div>
+    <div class="bg-slide" style="background-image:linear-gradient(135deg,#4b0d3f,#090014)"></div>
+    <div class="bg-slide" style="background-image:linear-gradient(135deg,#0f3450,#090014)"></div>
+  </div>
+
+  <div class="stars"></div>
+  <div class="floating-shape shape1"></div>
+  <div class="floating-shape shape2"></div>
+  <div class="floating-shape shape3"></div>
+  <div class="confetti" id="confetti"></div>
+
+  <div class="container">
+    <section class="hero">
+      <div class="hero-wrap">
+        <div class="panel hero-card">
+          <div class="tag">505 Авто засварын төв</div>
+          <h1 class="title">505</h1>
+          <div class="subtitle">Авто засварын үйлчилгээг манайхаас...</div>
+          <p>
+           Автомашиныг мэргэжлийн түвшинд засаж, таны автомашиныг эвдрэлгүй болгоно.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="document.getElementById('tuhai').scrollIntoView({behavior:'smooth'})">Тухай</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('team').scrollIntoView({behavior:'smooth'})">Бүрэлдэхүүн</button>
+            <button class="btn btn-ghost" onclick="document.getElementById('schematic').scrollIntoView({behavior:'smooth'})">Ажлын газрын зураг</button>
+          </div>
+        </div>
+
+        <div class="panel hero-preview">
+          <div class="orb orb1"></div>
+          <div class="orb orb2"></div>
+          <div class="screen">
+            <div class="scanline"></div>
+            <div class="mini-scoreboard">
+              <div>Авто засварын үйлчилгээ</div>
+              <div><span id="previewScore">505</span></div>
+            </div>
+            <div class="pixel-box">
+              <h3 style="margin-top:0;color:var(--cyan)">Түлхүүр үгс</h3>
+              <div class="chip">Авто засвар</div>
+              <div class="chip">Туршлага</div>
+              <div class="chip">Баталгаа</div>
+              <div class="chip">Найдвартай байдал</div>
+              <div class="chip">Найрсаг харилцаа</div>
+            </div>
+            <div class="pixel-box">
+              <h3 style="margin-top:0;color:var(--pink)">Авто засварын төв</h3>
+              <p style="margin:0;color:#d8caef;line-height:1.8">
+                Таны автомашины найдвартай ажиллагаа бол бидний зорилго.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tuhai">
+      <h2 class="section-title">Тухай</h2>
+      <div class="grid-3">
+        <div class="panel card">
+          <h3>Танилцуулга</h3>
+          <p> Манай авто засварын төв нь автомашины оношилгоо,
+          засвар үйлчилгээг мэргэжлийн түвшинд үзүүлнэ.</p>
+        </div>
+        <div class="panel card">
+          <h3>Цагийн хуваарь</h3>
+          <ul>
+            <li>Даваа: 10:00 - 18:00</li>
+            <li>Мягмар: 10:00 - 18:00</li>
+            <li>Лхагва: 10:00 - 18:00</li>
+            <li>Пүрэв: 10:00 - 18:00</li>
+            <li>Баасан: 10:00 - 18:00</li>
+            <li>Бямба: 10:00 - 18:00</li>
+            <li>Ням: 10:00 - 18:00 </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <h2 class="section-title">Бүрэлдэхүүн</h2>
+      <div class="grid-4">
+        <div class="panel team-card">
+          <div class="avatar" id="avatar1"><img width="200" height="200" src="https://scontent.fuln2-2.fna.fbcdn.net/v/t39.30808-6/404266521_2311938045864231_9091780779660994681_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2046&ctp=s2048x2046&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=Ad3zdIYcKs0Q7kNvwFLe36Y&_nc_oc=Adp5S3-LxqpbebQN22EPDW8gWRs_7Zr4vjNqriyq6vSepsadVLAUa-TxUFl-SL3qgBY&_nc_zt=23&_nc_ht=scontent.fuln2-2.fna&_nc_gid=gw4Cenft41g_kQoCQes5OQ&_nc_ss=7b3a8&oh=00_AQacRNi-U35_anz1jk1CULzr8Qo7J936uwcFYvfDyjdm3Q&oe=6B3828C5" alt=""></div>
+          <img class="team-photo" id="photo1" alt="Х. Болор" />
+          <h3 style="margin-bottom:6px">М.Хонгорзул</h3>
+          <p style="margin:0;color:#ccb8e8">Захирал & Ажилчин</p> 
+        </div>
+    </section>
+    <section id="schematic">
+      <h2 class="section-title">Ажлын газрын зураг</h2>
+      <div class="schematic-wrap">
+        <div class="panel card">
+          <div class="image-placeholder">
+<img class="schematic-real" width="800" height="600" src="" />
+        </div>
+        <div class="panel card">
+          <div class="image-placeholder"><img width="700" height="500" src="" />
+      </div>
+    </section>
+     <!-- ҮНЭЛГЭЭ, СЭТГЭГДЭЛ -->
+    <section id="reviews" class="dark-section">
+      <h2 class="section-title">ҮНЭЛГЭЭ, СЭТГЭГДЭЛ</h2>
+
+      <div class="form-container">
+        <form id="reviewForm">
+          <label for="reviewName">Таны нэр</label>
+          <input type="text" id="reviewName" required placeholder="Нэрээ бичнэ үү">
+        <hr>
+          <label for="rating">Үнэлгээ</label>
+          <select id="rating" required>
+            <option value="">Үнэлгээгээ сонгоно уу</option>
+            <option value="5">★★★★★ - Маш сайн</option>
+            <option value="4">★★★★ - Сайн</option>
+            <option value="3">★★★ - Дунд</option>
+            <option value="2">★★ - Муу</option>
+            <option value="1">★ - Маш муу</option>
+          </select>
+        <hr>
+          <label for="reviewText">Сэтгэгдэл</label>
+          <textarea id="reviewText" required placeholder="Сэтгэгдлээ бичнэ үү..."></textarea>
+        <hr>
+          <button class="btn" type="submit">Submit</button>
+          <p id="reviewMessage"></p>
+        </form>
+
+        <div id="reviewsList"></div>
+      </div>
+    </section>
+
+    <!-- САНАЛ ХҮСЭЛТ -->
+    <section id="feedback">
+      <h2 class="section-title">САНАЛ ХҮСЭЛТ ИЛГЭЭХ</h2>
+
+      <div class="form-container">
+        <form id="feedbackForm">
+
+          <label for="name">Таны нэр</label>
+          <input type="text" id="name" name="name" required placeholder="Нэрээ бичнэ үү">
+        <hr>
+          <label for="email">Имэйл хаяг</label>
+          <input type="email" id="email" name="email" required placeholder="example@gmail.com">
+        <hr>
+          <label for="subject">Гарчиг</label>
+          <input type="text" id="subject" name="subject" required placeholder="Санал хүсэлтийн гарчиг">
+        <hr>
+          <label for="message">Санал хүсэлт</label>
+          <textarea id="message" name="message" required placeholder="Санал хүсэлтээ дэлгэрэнгүй бичнэ үү..."></textarea>
+        <hr>
+          <button class="btn" type="submit" id="submitBtn">Submit</button>
+
+          <p id="formMessage"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ХОЛБОО БАРИХ -->
+    <section id="contact" class="dark-section">
+      <h2 class="section-title">ХОЛБОО БАРИХ</h2>
+
+      <div class="contact-info">
+        <p><strong>Байгууллага:</strong> 505 Авто засварын төв</p>
+        <p><strong>Утас:</strong> +976 80372222</p>
+        <p><strong>Gmail:</strong> monkhorkhongorzul@gmail.com</p>
+        <p><strong>Хаяг:</strong> СХД, 1-р хороо, Толгойтын 79-р гудамж, "505" Авто Засвар</p>
+        <p><strong>Цагийн хуваарь:</strong> Даваа – Ням</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 <span>505 AUTO SERVICE</span>. Бүх эрх хуулиар хамгаалагдсан.</p>
+  </footer>
+
+  <script>
+    const feedbackForm = document.getElementById("feedbackForm");
+
+    feedbackForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const submitBtn = document.getElementById("submitBtn");
+      const formMessage = document.getElementById("formMessage");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Илгээж байна...";
+      formMessage.textContent = "";
+
+      try {
+        const response = await fetch(
+          "https://formspree.io/f/xrpkjejk",
+          {
+            method: "POST",
+            body: new FormData(feedbackForm),
+            headers: {
+              "Accept": "application/json"
+            }
+          }
+        );
+
+        if (response.ok) {
+          formMessage.textContent = "✓ Таны санал хүсэлт амжилттай илгээгдлээ!";
+          formMessage.style.color = "#39d98a";
+          feedbackForm.reset();
+        } else {
+          formMessage.textContent = "Илгээхэд алдаа гарлаа. Дахин оролдоно уу.";
+          formMessage.style.color = "#ff5555";
+        }
+      } catch (error) {
+        formMessage.textContent = "Интернэт холболтоо шалгаад дахин оролдоно уу.";
+        formMessage.style.color = "#ff5555";
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit";
+    });
+    const reviewForm = document.getElementById("reviewForm");
+
+    reviewForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("reviewName").value;
+      const rating = document.getElementById("rating").value;
+      const review = document.getElementById("reviewText").value;
+
+      const reviewCard = document.createElement("div");
+      reviewCard.className = "card";
+      reviewCard.style.marginTop = "20px";
+
+      const title = document.createElement("h3");
+      title.textContent = name;
+
+      const stars = document.createElement("p");
+      stars.textContent = "★".repeat(Number(rating));
+
+      const comment = document.createElement("p");
+      comment.textContent = review;
+
+      reviewCard.append(title, stars, comment);
+
+      document.getElementById("reviewsList").prepend(reviewCard);
+
+      document.getElementById("reviewMessage").textContent =
+        "Сэтгэгдэл нэмэгдлээ!";
+      document.getElementById("reviewMessage").style.color = "#39d98a";
+
+      reviewForm.reset();
+    });
+  </script>
+</body>
+</html>
